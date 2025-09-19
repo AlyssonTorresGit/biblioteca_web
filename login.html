@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>formulario para php</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Identifique-se</h1>
+    </header>
+    <section>
+        <form id="loginForm" action="#" method="post">
+            <label for="inome">Nome</label>
+            <input type="text" name="name" id="inome">
+            <label for="iemail">Email</label>
+            <input type="text" name="email" id="iemail">
+            <label for="ipassword">Senha</label>
+            <input type="text" name="password" id="ipassword">
+            <input type="submit" value="Enviar">
+        </form>
+        <p id="msg"></p>
+    </section>
+    <script>
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+    e.preventDefault(); // evita reload
+
+    const name = document.getElementById("inome").value;
+    const email = document.getElementById("iemail").value;
+    const password = document.getElementById("ipassword").value;
+
+    try {
+        const response = await fetch("http://localhost:??????????????", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ name, email, password })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            document.getElementById("msg").innerText = " Login realizado com sucesso!";
+            console.log("Resposta da API:", data);
+
+            // se a API devolver token, você pode salvar:
+            // localStorage.setItem("token", data.token);
+        } else {
+            document.getElementById("msg").innerText = data.message || "❌ Erro no login!";
+        }
+    } catch (error) {
+        console.error("Erro na requisição:", error);
+        document.getElementById("msg").innerText = " Falha ao conectar na API!";
+    }
+});
+</script>
+
+</body>
+</html>

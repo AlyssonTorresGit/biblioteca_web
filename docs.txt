@@ -1,0 +1,6 @@
+Ver SQL
+criar a tabelo usuarios
+CREATE TABLE `biblioteca_web`.`usuario` (`id` INT(10) NOT NULL AUTO_INCREMENT , `nome` VARCHAR(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL , `email` VARCHAR(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL , `senha` VARCHAR(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL , PRIMARY KEY (`id`)) ENGINE = InnoDB;
+
+criar a tabela livros
+CREATE TABLE `biblioteca_web`.`livros` (`id` INT(10) NOT NULL AUTO_INCREMENT , `livro` VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL , `autor` VARCHAR(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NOT NULL , PRIMARY KEY (`id`)) ENGINE = InnoDB;

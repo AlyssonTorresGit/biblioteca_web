@@ -1,5 +1,7 @@
 <?php
 define('HOST', 'localhost');
-define('USER', 'Root');
+define('USER', 'root');
 define('PASS',  '');
-define('BASE', 'cadasto');
+define('BASE', 'biblioteca_web');
+
+$conn = new mysqli(HOST, USER, PASS, BASE);
